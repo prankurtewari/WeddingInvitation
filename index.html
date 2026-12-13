@@ -156,7 +156,7 @@ section{min-height:100svh;display:grid;place-items:center;scroll-snap-align:cent
 .rsvpn a{text-decoration:none;display:block}
 
 /* ---------- overlays ---------- */
-.ov{position:fixed;inset:0;z-index:50;background:rgba(40,34,18,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;padding:12px}
+.ov{position:fixed;inset:0;z-index:60;background:rgba(40,34,18,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;padding:12px}
 .ov.show{opacity:1;pointer-events:auto}
 .ov .stage{width:min(100vw - 24px,(100svh - 120px)*.5625);transform:scale(.92);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .ov.show .stage{transform:none}
@@ -176,6 +176,37 @@ section{min-height:100svh;display:grid;place-items:center;scroll-snap-align:cent
 @keyframes sheen{0%{left:-70%;opacity:0}15%{opacity:1}100%{left:125%;opacity:0}}
 #dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
 @media (prefers-reduced-motion:reduce){.in.card::before{animation:none}}
+
+/* music */
+#music{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:55;width:42px;height:42px;border-radius:50%;border:1px solid rgba(168,135,74,.6);background:rgba(251,245,230,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(80,60,20,.2)}
+#music svg{width:20px;height:20px;stroke:#8a6a2c;fill:none;stroke-width:1.7;stroke-linecap:round}
+#music .off{display:none}
+#music.muted .on{display:none}#music.muted .off{display:block}
+#music:not(.muted).playing::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(168,135,74,.45);animation:ping 2.4s ease-out infinite}
+@keyframes ping{from{transform:scale(.85);opacity:1}to{transform:scale(1.25);opacity:0}}
+
+/* countdown */
+.count .days{font-family:var(--disp);font-size:31cqw;line-height:1;color:var(--ink);letter-spacing:-.02em}
+.count .tiles{display:flex;justify-content:center;gap:3cqw;margin-top:4.2cqh}
+.count .tile{width:17.5cqw;padding:2.6cqw 0 2.2cqw;border:1px solid var(--line);border-radius:2.2cqw;background:rgba(255,250,236,.85)}
+.count .tile b{display:block;font-family:var(--disp);font-weight:400;font-size:6.6cqw;color:var(--ink);line-height:1.1}
+.count .tile span{display:block;margin-top:.8cqw;font-size:2cqw;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+/* rsvp form */
+.formsheet{background:var(--paper);border-radius:14px;padding:22px 20px 20px;box-shadow:0 20px 50px rgba(0,0,0,.3);border:1px solid rgba(168,135,74,.35);max-height:calc(100svh - 32px);overflow-y:auto;text-align:left}
+.formsheet .caps{font-size:11px;text-align:center}
+.formsheet h3{font-family:var(--disp);font-weight:400;font-size:22px;text-align:center;margin:8px 0 4px;color:var(--ink)}
+.formsheet .sub{font-style:italic;color:var(--ink2);font-size:14.5px;text-align:center;margin-bottom:14px}
+.formsheet label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:12px 0 5px;font-weight:600}
+.formsheet input[type=text],.formsheet select,.formsheet textarea{width:100%;font:500 17px var(--serif);color:var(--ink);background:#fffaf0;border:1px solid rgba(168,135,74,.5);border-radius:10px;padding:10px 12px;outline:none}
+.formsheet textarea{resize:none;height:52px}
+.formsheet input:focus,.formsheet select:focus,.formsheet textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,162,101,.25)}
+.formsheet .opts{display:flex;flex-wrap:wrap;gap:8px}
+.formsheet .opts label{display:inline-flex;align-items:center;gap:7px;margin:0;text-transform:none;letter-spacing:0;font-size:16px;font-weight:500;color:var(--ink);padding:8px 12px;border:1px solid rgba(168,135,74,.5);border-radius:99px;background:#fffaf0;cursor:pointer}
+.formsheet .opts input{accent-color:#8a6a2c;width:16px;height:16px}
+.formsheet .send{display:flex;width:100%;justify-content:center;align-items:center;gap:9px;margin-top:18px;padding:13px;border:0;border-radius:99px;background:#5b5b34;color:#fbf5e6;font:600 17px var(--serif);letter-spacing:.04em;cursor:pointer}
+.formsheet .send svg{width:19px;height:19px;fill:#fbf5e6}
+.formsheet .err{color:#9b2c2c;font-size:14px;margin-top:8px;min-height:1em;text-align:center}
+.rsvpbtn{display:inline-flex;margin-top:2.4cqh;cursor:pointer;font-family:var(--serif)}
 </style>
 </head>
 <body>
@@ -263,6 +294,29 @@ section{min-height:100svh;display:grid;place-items:center;scroll-snap-align:cent
   </div>
 </section>
 
+<!-- COUNTDOWN -->
+<section>
+  <div class="card io count">
+    <img class="art" src="assets/b_bell1.webp" style="left:80%;top:0;width:8.33%" data-a="drop" alt="">
+    <img class="art" src="assets/b_bell2.webp" style="left:90%;top:0;width:8.33%;--d:.35s" data-a="drop" alt="">
+    <div class="txt" style="top:27%;padding:0 8%">
+      <p class="caps" data-a="up" style="--d:.2s">Counting down to</p>
+      <p class="disp" data-a="up" style="font-size:6.2cqw;margin-top:1.6cqh;--d:.35s">The Wedding Day</p>
+      <div class="rule" data-a="fade" style="--d:.5s"></div>
+      <p class="days" id="cdDays" data-a="up" style="margin-top:4.4cqh;--d:.6s">--</p>
+      <p class="caps" id="cdLbl" data-a="up" style="margin-top:1.4cqh;--d:.75s">days to go</p>
+      <div class="tiles" data-a="up" style="--d:.9s">
+        <div class="tile"><b id="cdH">--</b><span>Hours</span></div>
+        <div class="tile"><b id="cdM">--</b><span>Mins</span></div>
+        <div class="tile"><b id="cdS">--</b><span>Secs</span></div>
+      </div>
+      <p class="it" data-a="up" style="margin-top:4cqh;--d:1.1s">Wednesday, 27th January 2027<br>Thee Grace Garden, Kanpur</p>
+    </div>
+    <img class="art" src="assets/b_lotus.webp" style="left:7.39%;bottom:0;width:61.17%;--d:.4s" data-a="rise" alt="">
+    <img class="art" src="assets/b_lotus2.webp" style="left:72.16%;bottom:0;width:21.48%;--d:.7s" data-a="rise" alt="">
+  </div>
+</section>
+
 <!-- 7 · RSVP -->
 <section>
   <div class="card io">
@@ -277,6 +331,9 @@ section{min-height:100svh;display:grid;place-items:center;scroll-snap-align:cent
         <a href="tel:+918564060233">Srashti · +91 85640 60233</a>
         <a href="tel:+919956312065">Anoop · +91 99563 12065</a>
       </div>
+      <p data-a="up"><button type="button" class="btn rsvpbtn" id="rsvpBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M4 5h16v11H9l-5 4z"/></svg>
+        RSVP on WhatsApp</button></p>
     </div>
   </div>
 </section>
@@ -303,6 +360,11 @@ section{min-height:100svh;display:grid;place-items:center;scroll-snap-align:cent
   </div>
 </section>
 
+<audio id="bgm" src="assets/music.mp3" loop preload="auto"></audio>
+<button id="music" class="muted" type="button" aria-label="Play background music">
+  <svg class="on" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+  <svg class="off" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M3 3l18 18"/></svg>
+</button>
 <div class="ov" id="ov" aria-hidden="true">
   <button class="close" id="ovClose" aria-label="Close">×</button>
   <div class="stage" id="stage"></div>
@@ -470,6 +532,73 @@ document.querySelectorAll('.io').forEach(c=>io.observe(c));
       c.style.transform=`scale(${1-d*.06})`; c.style.opacity=1-d*.5; } }
   addEventListener('scroll',()=>{ if(!tick){tick=true;requestAnimationFrame(upd);} },{passive:true}); upd();
 })();
+
+// background music: starts on the guest's first tap (browsers block autoplay), button toggles it
+(function(){
+  const a=document.getElementById('bgm'), b=document.getElementById('music'); a.volume=.55;
+  let wanted=true;
+  const set=on=>{ b.classList.toggle('muted',!on); b.classList.toggle('playing',on); b.setAttribute('aria-label',on?'Pause music':'Play music'); };
+  const play=()=>a.play().then(()=>set(true)).catch(()=>set(false));
+  const first=()=>{ if(wanted) play(); ['pointerup','keydown'].forEach(e=>removeEventListener(e,first)); };
+  ['pointerup','keydown'].forEach(e=>addEventListener(e,first,{once:false}));
+  play();
+  b.addEventListener('click',e=>{ e.stopPropagation(); if(a.paused){wanted=true;play();} else {wanted=false;a.pause();set(false);} });
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) a.pause(); else if(wanted&&!b.classList.contains('muted')) a.play().catch(()=>{}); });
+})();
+
+// countdown to the wedding (7 pm IST, 27 Jan 2027)
+(function(){
+  const T=new Date('2027-01-27T19:00:00+05:30').getTime();
+  const $=id=>document.getElementById(id), p2=n=>String(n).padStart(2,'0');
+  function tick(){
+    let d=T-Date.now();
+    if(d<=0){ $('cdDays').textContent='Today'; $('cdLbl').textContent='is the big day'; $('cdH').textContent=$('cdM').textContent=$('cdS').textContent='00'; return; }
+    const days=Math.floor(d/864e5); d-=days*864e5; const h=Math.floor(d/36e5); d-=h*36e5; const m=Math.floor(d/6e4); d-=m*6e4;
+    $('cdDays').textContent=days; $('cdLbl').textContent=days===1?'day to go':'days to go';
+    $('cdH').textContent=p2(h); $('cdM').textContent=p2(m); $('cdS').textContent=p2(Math.floor(d/1000));
+  }
+  tick(); setInterval(tick,1000);
+})();
+// RSVP form -> WhatsApp message to the host
+const WHATSAPP_TO = "918840279048";   // Prankur — change this number to receive RSVPs elsewhere
+document.getElementById('rsvpBtn').addEventListener('click',()=>{
+  openOv(`<form class="formsheet" id="rsvpForm" novalidate>
+    <p class="caps">Kindly reply</p>
+    <h3>RSVP</h3>
+    <p class="sub">Your reply opens in WhatsApp, ready to send</p>
+    <label for="rn">Your name</label>
+    <input type="text" id="rn" autocomplete="name" placeholder="Full name" required>
+    <label>Will you attend?</label>
+    <div class="opts">
+      <label><input type="radio" name="att" value="Joyfully accepts" checked> Joyfully accept</label>
+      <label><input type="radio" name="att" value="Regretfully declines"> Regretfully decline</label>
+    </div>
+    <label for="rg">Number of guests</label>
+    <select id="rg">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}">${n}</option>`).join('')}</select>
+    <label>Events you will join</label>
+    <div class="opts" id="revs">
+      <label><input type="checkbox" value="Tilak (24 Jan, 12 noon)" checked> Tilak</label>
+      <label><input type="checkbox" value="Ring Ceremony (24 Jan, 3 pm)" checked> Ring Ceremony</label>
+      <label><input type="checkbox" value="Wedding (27 Jan, 7 pm)" checked> Wedding</label>
+    </div>
+    <label for="rm">Message (optional)</label>
+    <textarea id="rm" placeholder="Your wishes for the couple"></textarea>
+    <p class="err" id="rerr" role="alert"></p>
+    <button type="submit" class="send"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg>Send on WhatsApp</button>
+  </form>`);
+  const f=document.getElementById('rsvpForm');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=f.rn.value.trim(); if(!name){ document.getElementById('rerr').textContent='Please enter your name.'; f.rn.focus(); return; }
+    const att=f.att.value, evs=[...f.querySelectorAll('#revs input:checked')].map(i=>i.value);
+    const lines=['Namaste! 🙏 RSVP for the wedding of Prankur & Agrima (27 Jan 2027, Thee Grace Garden, Kanpur)','',
+      'Name: '+name,'Reply: '+att];
+    if(att==='Joyfully accepts'){ lines.push('Guests: '+f.rg.value); if(evs.length) lines.push('Events: '+evs.join(', ')); }
+    const msg=f.rm.value.trim(); if(msg) lines.push('Message: '+msg);
+    const url='https://wa.me/'+WHATSAPP_TO+'?text='+encodeURIComponent(lines.join('\n'));
+    if(!window.open(url,'_blank','noopener')) location.href=url;
+  });
+});
 </script>
 </body>
 </html>
