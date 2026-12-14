@@ -11,6 +11,8 @@
 
 
 
+
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
@@ -297,7 +299,7 @@ section{min-height:100svh;display:grid;place-items:center;scroll-snap-align:cent
 .cvpetals .petal{animation:fall var(--t) linear var(--dl) infinite}
 .cvwrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%}
 .cvhead{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:38px;padding:0 14px;transition:opacity .5s}
-.cvcap{font:700 clamp(13px,3.7vw,17px) var(--serif);letter-spacing:.24em;text-transform:uppercase;color:#3d3f1f;text-shadow:0 1px 0 rgba(255,250,235,.9),0 0 10px rgba(251,244,226,.95);white-space:nowrap}
+.cvcap{font:700 clamp(13px,3.7vw,17px) var(--serif);letter-spacing:.24em;text-transform:uppercase;color:#6a1624;text-shadow:0 1px 0 rgba(255,250,235,.9),0 0 10px rgba(251,244,226,.95);white-space:nowrap}
 .cvhead .orn{flex:0 0 auto;width:clamp(22px,8vw,40px);height:1px;background:linear-gradient(90deg,transparent,#a8874a);position:relative}
 .cvhead .orn:last-child{background:linear-gradient(90deg,#a8874a,transparent)}
 .cvhead .orn::after{content:"";position:absolute;top:50%;width:6px;height:6px;background:#a8874a;transform:translateY(-50%) rotate(45deg);right:-3px}
@@ -307,9 +309,9 @@ section{min-height:100svh;display:grid;place-items:center;scroll-snap-align:cent
 .cvstage .env{position:relative;width:100%;aspect-ratio:1.45;transform-origin:50% 35%;animation:envFloat 3.6s ease-in-out infinite}
 @keyframes envFloat{50%{transform:translateY(-7px)}}
 .cvstage .shadow{position:absolute;left:8%;right:8%;bottom:-11%;height:12%;background:radial-gradient(ellipse,rgba(60,45,15,.4),rgba(60,45,15,0) 70%);filter:blur(4px)}
-.eback{position:absolute;inset:0;border-radius:1.2cqw;background:#4a4c26;box-shadow:0 14px 34px rgba(60,45,15,.38),0 0 0 1.2px #e2c274;z-index:1}
+.eback{position:absolute;inset:0;border-radius:1.2cqw;background:#4e0d1b;box-shadow:0 14px 34px rgba(60,15,20,.42);z-index:1}
 .letter{position:absolute;left:5%;right:5%;top:5%;height:90%;z-index:2;background:linear-gradient(180deg,#fffaf0,#faf1dc);border-radius:1cqw;box-shadow:0 0 0 1px rgba(168,135,74,.55) inset,0 2px 8px rgba(40,30,10,.3);text-align:center;padding-top:6cqw;color:var(--ink)}
-.letter::before{content:"";position:absolute;inset:2.2cqw;border:1px solid rgba(168,135,74,.55);border-radius:.8cqw}
+.letter::before{content:"";position:absolute;inset:2.2cqw;border:1px solid rgba(168,135,74,.75);border-radius:.8cqw;box-shadow:inset 0 0 0 1.2cqw #fffaf0,inset 0 0 0 calc(1.2cqw + 1px) rgba(168,135,74,.4)}
 .letter p{position:relative}
 .l-om{font-family:'Noto Serif Devanagari',serif;color:var(--maroon);font-size:7cqw;font-weight:600}
 .l-cap{font:600 2.7cqw var(--serif);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:2cqw}
@@ -319,8 +321,8 @@ section{min-height:100svh;display:grid;place-items:center;scroll-snap-align:cent
 .efront{position:absolute;inset:0;width:100%;height:100%;z-index:3;border-radius:1.2cqw;overflow:hidden}
 .flap{position:absolute;left:0;top:0;width:100%;height:57%;z-index:5;transform-origin:50% 0;filter:drop-shadow(0 4px 3px rgba(40,30,10,.35));overflow:visible}
 .flap .fi{opacity:0}
-.seal{position:absolute;left:50%;top:57%;width:17cqw;height:17cqw;transform:translate(-50%,-50%);z-index:6;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b4472f,#7b2a1e 60%,#5a1b12);box-shadow:0 4px 10px rgba(30,10,5,.6),0 0 0 .7cqw #e2c274,0 0 0 1.5cqw rgba(123,42,30,.55),0 0 0 2cqw rgba(226,194,116,.8),inset 0 0 0 1.1cqw rgba(232,199,119,.6);display:grid;place-items:center;animation:sealPulse 2.2s ease-in-out infinite}
-.seal span{font-family:'Noto Serif Devanagari',serif;color:#f4d78f;font-size:8.4cqw;font-weight:700;text-shadow:0 1px 1px rgba(0,0,0,.45)}
+.seal{position:absolute;left:50%;top:57%;width:17cqw;height:17cqw;transform:translate(-50%,-50%);z-index:6;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6df9c,#d5a845 55%,#9b711f);box-shadow:0 4px 10px rgba(30,10,5,.6),0 0 0 .7cqw #e2c274,0 0 0 1.5cqw rgba(110,22,38,.7),0 0 0 2cqw rgba(226,194,116,.8),inset 0 0 0 1.1cqw rgba(255,236,170,.55);display:grid;place-items:center;animation:sealPulse 2.2s ease-in-out infinite}
+.seal span{font-family:'Noto Serif Devanagari',serif;color:#7b1626;font-size:8.4cqw;font-weight:700;text-shadow:0 1px 0 rgba(255,240,190,.7)}
 @keyframes sealPulse{0%,100%{box-shadow:0 4px 10px rgba(30,10,5,.6),0 0 0 1.3cqw rgba(123,42,30,.45),inset 0 0 0 1.1cqw rgba(232,199,119,.6),0 0 0 0 rgba(240,200,110,.8)}60%{box-shadow:0 4px 10px rgba(30,10,5,.6),0 0 0 1.3cqw rgba(123,42,30,.45),inset 0 0 0 1.1cqw rgba(232,199,119,.6),0 0 0 7cqw rgba(240,200,110,0)}}
 .cvbtn{margin-top:30px;display:inline-flex;align-items:center;gap:9px;padding:11px 24px;border-radius:99px;border:1.5px solid #b08b45;background:linear-gradient(100deg,#fffaea 30%,#f6e2ae 50%,#fffaea 70%) 0 0/250% 100%;font:italic 600 18px var(--serif);color:#5e4414;box-shadow:0 4px 16px rgba(120,90,30,.35);animation:pillShine 2.6s linear infinite;transition:opacity .4s}
 .cvbtn svg{width:19px;height:19px}
@@ -331,25 +333,31 @@ section{min-height:100svh;display:grid;place-items:center;scroll-snap-align:cent
 .cvframe::before,.cvframe::after{content:"❖";position:absolute;left:50%;transform:translateX(-50%);background:#f3e8cc;color:#a8874a;font-size:15px;line-height:1;padding:0 8px}
 .cvframe::before{top:-9px}.cvframe::after{bottom:-9px}
 .cvshubh{font:600 clamp(15px,4.6vw,20px) 'Noto Serif Devanagari',serif;color:#7b2a1e;letter-spacing:.06em;margin-bottom:10px;text-shadow:0 0 10px rgba(251,244,226,.95)}
-.cvnames{margin-top:26px;font:400 clamp(20px,6vw,26px) var(--disp);color:#3d3f1f;letter-spacing:.06em;transition:opacity .4s;text-shadow:0 0 10px rgba(251,244,226,.95)}
+.cvnames{margin-top:26px;font:400 clamp(20px,6vw,26px) var(--disp);color:#6a1624;letter-spacing:.06em;transition:opacity .4s;text-shadow:0 0 10px rgba(251,244,226,.95)}
 .cvnames i{font:italic 500 .6em var(--serif);color:#a8874a;margin:0 .35em}
 .cover.opening .cvshubh,.cover.opening .cvnames,.cover.opening .cvframe{opacity:0;transition:opacity .5s}
 /* opening sequence */
 .cover.opening .cvhead,.cover.opening .cvbtn,.cover.opening .cvsub{opacity:0}
-.cover.opening .env{animation:envZoom 1.1s cubic-bezier(.55,0,.3,1) 3.7s forwards}
+.cover.opening .eback,.cover.opening .efront{animation:shellDrop 1.1s cubic-bezier(.5,0,.8,.4) 3.0s forwards}
+.cover.opening .flap{animation:flapOpen 1s cubic-bezier(.5,0,.2,1) .5s forwards,shellDrop 1.1s cubic-bezier(.5,0,.8,.4) 3.0s forwards}
 .cover.opening .cvstage .shadow{opacity:0;transition:opacity .6s}
 .cover.opening .seal{animation:sealBreak .75s ease forwards}
-.cover.opening .flap{animation:flapOpen 1s cubic-bezier(.5,0,.2,1) .5s forwards}
 .cover.opening .flap .fo{animation:fadeOutAt 1s linear .5s forwards}
 .cover.opening .flap .fi{animation:fadeInAt 1s linear .5s forwards}
-.cover.opening .letter{animation:letterRise 1.3s cubic-bezier(.3,.8,.3,1) 1.3s forwards}
-.cover.opening{animation:coverOut .9s ease 4.4s forwards}
+.cover.opening .letter{animation:letterSeq 3.4s linear 1.3s forwards}
+.cover.opening .bursts{animation:shellDrop 1.1s ease 3.0s forwards}
+.cover.opening{animation:coverOut .9s ease 5.1s forwards}
 @keyframes sealBreak{0%{transform:translate(-50%,-50%) scale(1)}25%{transform:translate(-50%,-50%) scale(1.28) rotate(-6deg)}100%{transform:translate(-50%,-10%) scale(.55) rotate(24deg);opacity:0}}
 @keyframes flapOpen{0%{transform:scaleY(1);z-index:5}49%{z-index:5}50%{z-index:1}100%{transform:scaleY(-1);z-index:1}}
 @keyframes fadeOutAt{0%,49%{opacity:1}50%,100%{opacity:0}}
 @keyframes fadeInAt{0%,49%{opacity:0}50%,100%{opacity:1}}
-@keyframes letterRise{from{transform:translateY(0)}to{transform:translateY(-58%)}}
-@keyframes envZoom{from{transform:none}to{transform:scale(1.9)}}
+@keyframes letterSeq{0%{z-index:2;transform:translateY(0);animation-timing-function:cubic-bezier(.3,.8,.3,1)}
+ 35%{z-index:2;transform:translateY(-58%);box-shadow:0 0 0 1px rgba(168,135,74,.55) inset,0 2px 8px rgba(40,30,10,.3);animation-timing-function:ease-in-out}
+ 47%{z-index:4;transform:translateY(-58%);animation-timing-function:cubic-bezier(.45,0,.2,1)}
+ 82%{z-index:4;transform:translateY(-4%) scale(1.08);box-shadow:0 0 0 1px rgba(168,135,74,.7) inset,0 0 0 3px #f6e7b8,0 0 0 4.4px #c9a24c,0 0 60px 14px rgba(240,200,110,.65),0 18px 40px rgba(60,20,20,.35)}
+ 100%{z-index:4;transform:translateY(-4%) scale(1.12);box-shadow:0 0 0 1px rgba(168,135,74,.7) inset,0 0 0 3px #f6e7b8,0 0 0 4.4px #c9a24c,0 0 70px 18px rgba(240,200,110,.8),0 18px 40px rgba(60,20,20,.35)}}
+@keyframes shellDrop{to{translate:0 40cqw;opacity:0}}
+
 @keyframes coverOut{to{opacity:0}}
 .bursts i{position:absolute;left:50%;top:57%;width:2.4cqw;height:2.4cqw;margin:-1.2cqw 0 0 -1.2cqw;border-radius:50%;background:radial-gradient(circle,#fff6d0,#e3b954);z-index:7;animation:burst .9s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
@@ -411,22 +419,22 @@ section{min-height:100svh;display:grid;place-items:center;scroll-snap-align:cent
         </div>
         <svg class="efront" viewBox="0 0 100 69" preserveAspectRatio="none" aria-hidden="true">
           <defs>
-            <pattern id="dm" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M2.5 .6L4.4 2.5L2.5 4.4L.6 2.5Z" fill="none" stroke="#e8c97a" stroke-width=".22" opacity=".55"/><circle cx="2.5" cy="2.5" r=".28" fill="#e8c97a" opacity=".6"/></pattern><linearGradient id="oL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a7d48"/><stop offset="1" stop-color="#5d5f31"/></linearGradient>
-            <linearGradient id="oR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#777a45"/><stop offset="1" stop-color="#585a2d"/></linearGradient>
-            <linearGradient id="oB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4f512a"/><stop offset="1" stop-color="#6c6f3c"/></linearGradient>
+            <pattern id="dm" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M2.5 .6L4.4 2.5L2.5 4.4L.6 2.5Z" fill="none" stroke="#e8c97a" stroke-width=".22" opacity=".55"/><circle cx="2.5" cy="2.5" r=".28" fill="#e8c97a" opacity=".6"/></pattern><linearGradient id="oL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a02b3d"/><stop offset="1" stop-color="#6e1626"/></linearGradient>
+            <linearGradient id="oR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#982839"/><stop offset="1" stop-color="#661322"/></linearGradient>
+            <linearGradient id="oB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5c1020"/><stop offset="1" stop-color="#86202f"/></linearGradient>
           </defs>
           <polygon points="0,0 52,37 0,69" fill="url(#oL)"/><polygon points="100,0 48,37 100,69" fill="url(#oR)"/><polygon points="0,69 50,32 100,69" fill="url(#oB)"/>
-          <polygon points="0,0 52,37 0,69" fill="url(#dm)"/><polygon points="100,0 48,37 100,69" fill="url(#dm)"/><polygon points="0,69 50,32 100,69" fill="url(#dm)" opacity=".7"/><path d="M0 69 L50 32 L100 69" fill="none" stroke="#e2c274" stroke-width="1.1" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
-          <path d="M3.5 66 L50 35.2 L96.5 66" fill="none" stroke="rgba(226,194,116,.55)" stroke-width=".7" vector-effect="non-scaling-stroke" stroke-dasharray="2 3"/>
-          <path d="M.4 0 L.4 68.6 L99.6 68.6 L99.6 0" fill="none" stroke="#e2c274" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+          <path d="M0 69 L50 32 L100 69" fill="none" stroke="rgba(255,205,205,.35)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+          
+          <path d="M.4 0 L.4 68.6 L99.6 68.6 L99.6 0" fill="none" stroke="rgba(255,205,205,.25)" stroke-width="1" vector-effect="non-scaling-stroke"/>
         </svg>
         <svg class="flap" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
           <defs>
-            <linearGradient id="fO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#868950"/><stop offset="1" stop-color="#686b38"/></linearGradient>
+            <linearGradient id="fO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aa3042"/><stop offset="1" stop-color="#781a2b"/></linearGradient>
             <pattern id="dm" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M2.5 .6L4.4 2.5L2.5 4.4L.6 2.5Z" fill="none" stroke="#e8c97a" stroke-width=".22" opacity=".55"/><circle cx="2.5" cy="2.5" r=".28" fill="#e8c97a" opacity=".6"/></pattern><pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".45" fill="#c9a55a"/></pattern>
           </defs>
-          <g class="fo"><polygon points="0,0 100,0 50,40" fill="url(#fO)"/><polygon points="0,0 100,0 50,40" fill="url(#dm)"/><polygon points="0,0 100,0 50,40" fill="none" stroke="#e2c274" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><polygon points="7,1.6 93,1.6 50,34.6" fill="none" stroke="rgba(226,194,116,.6)" stroke-width=".7" vector-effect="non-scaling-stroke" stroke-dasharray="2 3"/></g>
-          <g class="fi"><polygon points="0,0 100,0 50,40" fill="#f3e6c2"/><polygon points="0,0 100,0 50,40" fill="url(#dots)"/><polygon points="0,0 100,0 50,40" fill="none" stroke="#c9a55a" stroke-width="1" vector-effect="non-scaling-stroke"/></g>
+          <g class="fo"><polygon points="0,0 100,0 50,40" fill="url(#fO)"/><polygon points="0,0 100,0 50,40" fill="none" stroke="rgba(255,205,205,.3)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></g>
+          <g class="fi"><polygon points="0,0 100,0 50,40" fill="#f4e8cf"/><polygon points="0,0 100,0 50,40" fill="none" stroke="rgba(150,40,50,.35)" stroke-width="1" vector-effect="non-scaling-stroke"/></g>
         </svg>
         <div class="seal"><span>ॐ</span></div>
         <div class="bursts" aria-hidden="true"></div>
@@ -716,8 +724,8 @@ document.querySelectorAll('.io').forEach(c=>{ if(c!==gan&&!c.closest('#cover')) 
     const bu=cv.querySelector('.bursts'); for(let i=0;i<14;i++){ const d=document.createElement('i'), ang=i/14*6.283+Math.random()*.4, r=18+Math.random()*16;
       d.style.cssText=`--dx:${Math.cos(ang)*r}cqw;--dy:${Math.sin(ang)*r}cqw`; bu.appendChild(d); }
     cv.classList.add('opening');
-    setTimeout(()=>io.observe(gan),4600);
-    setTimeout(()=>{ document.body.style.overflow=''; cv.remove(); window.__autoStart&&window.__autoStart(); },5400); }
+    setTimeout(()=>io.observe(gan),5400);
+    setTimeout(()=>{ document.body.style.overflow=''; cv.remove(); window.__autoStart&&window.__autoStart(); },6100); }
   cv.addEventListener('click',openInvite);
   cv.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openInvite(); } });
 })();
